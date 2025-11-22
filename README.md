@@ -1,30 +1,10 @@
-# src
+```
+docker run -d -p 27017:27017 --name inventory-mongo-db-with-replica mongo mongod --replSet rs0 --bind_ip_all
+```
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/info-21929748s-projects/v0-src)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/Gl4O3atcqH9)
+```
+docker container start inventory-mongo-db-with-replica
+```
 
-## Overview
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
-
-## Deployment
-
-Your project is live at:
-
-**[https://vercel.com/info-21929748s-projects/v0-src](https://vercel.com/info-21929748s-projects/v0-src)**
-
-## Build your app
-
-Continue building your app on:
-
-**[https://v0.app/chat/projects/Gl4O3atcqH9](https://v0.app/chat/projects/Gl4O3atcqH9)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
