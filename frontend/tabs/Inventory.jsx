@@ -533,9 +533,9 @@ export default function Inventory() {
                   <TableCell align="right">
                     <Chip label={row.total_stock ?? 0} color={(row.total_stock ?? 0) < 5 ? "error" : (row.total_stock ?? 0) < 15 ? "warning" : "success"} />
                   </TableCell>
-                  <TableCell align="right">${Number(row.unit_cost || 0).toFixed(2)}</TableCell>
+                  <TableCell align="right">Rs {Number(row.unit_cost || 0).toFixed(2)}</TableCell>
                   <TableCell align="right" className="font-semibold">
-                    ${Number(row.selling_price || 0).toFixed(2)}
+                    Rs {Number(row.selling_price || 0).toFixed(2)}
                   </TableCell>
                   <TableCell>
                     <Chip label={row.category_name || "-"} size="small" variant="outlined" />
@@ -560,9 +560,9 @@ export default function Inventory() {
                     const potentialValue = stock * price
                     return (
                       <>
-                        <TableCell align="right">{cost > 0 || price > 0 ? `$${margin.toFixed(2)}${marginPct !== null ? ` (${marginPct.toFixed(1)}%)` : ""}` : '-'}</TableCell>
-                        <TableCell align="right">${stockValue.toFixed(2)}</TableCell>
-                        <TableCell align="right">${potentialValue.toFixed(2)}</TableCell>
+                        <TableCell align="right">{cost > 0 || price > 0 ? `Rs ${margin.toFixed(2)}${marginPct !== null ? ` (${marginPct.toFixed(1)}%)` : ""}` : '-'}</TableCell>
+                        <TableCell align="right">Rs {stockValue.toFixed(2)}</TableCell>
+                        <TableCell align="right">Rs {potentialValue.toFixed(2)}</TableCell>
                         <TableCell className="text-xs text-slate-600">{row.updatedAt ? new Date(row.updatedAt).toLocaleDateString() : '-'}</TableCell>
                       </>
                     )

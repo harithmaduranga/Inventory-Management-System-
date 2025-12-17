@@ -256,7 +256,7 @@ export default function ProfitLoss() {
                     Net Revenue
                   </Typography>
                   <Typography variant="h5" className="font-bold mt-1">
-                    ${plData.netRevenue.toFixed(2)}
+                    Rs {plData.netRevenue.toFixed(2)}
                   </Typography>
                 </div>
                 <AttachMoney className="text-green-500" fontSize="large" />
@@ -277,7 +277,7 @@ export default function ProfitLoss() {
                     Gross Profit
                   </Typography>
                   <Typography variant="h5" className="font-bold mt-1">
-                    ${plData.grossProfit.toFixed(2)}
+                    Rs {plData.grossProfit.toFixed(2)}
                   </Typography>
                 </div>
                 <ShoppingCart className="text-green-500" fontSize="large" />
@@ -300,7 +300,7 @@ export default function ProfitLoss() {
                     Total Expenses
                   </Typography>
                   <Typography variant="h5" className="font-bold mt-1">
-                    ${plData.totalExpenses.toFixed(2)}
+                    Rs {plData.totalExpenses.toFixed(2)}
                   </Typography>
                 </div>
                 <Receipt className="text-orange-500" fontSize="large" />
@@ -318,7 +318,7 @@ export default function ProfitLoss() {
                     Net Profit
                   </Typography>
                   <Typography variant="h5" className="font-bold mt-1">
-                    ${plData.netProfit.toFixed(2)}
+                    Rs {plData.netProfit.toFixed(2)}
                   </Typography>
                 </div>
                 <AccountBalance
@@ -378,7 +378,7 @@ export default function ProfitLoss() {
                   <div className="flex justify-between mb-1">
                     <Typography variant="body2">Cash Sales</Typography>
                     <Typography variant="body2" className="font-semibold">
-                      ${plData.cashRevenue.toFixed(2)}
+                      Rs {plData.cashRevenue.toFixed(2)}
                     </Typography>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
@@ -395,7 +395,7 @@ export default function ProfitLoss() {
                   <div className="flex justify-between mb-1">
                     <Typography variant="body2">Credit Sales</Typography>
                     <Typography variant="body2" className="font-semibold">
-                      ${plData.creditRevenue.toFixed(2)}
+                      Rs {plData.creditRevenue.toFixed(2)}
                     </Typography>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
@@ -415,7 +415,7 @@ export default function ProfitLoss() {
                     Total Revenue
                   </Typography>
                   <Typography variant="body2" className="font-bold">
-                    ${plData.totalRevenue.toFixed(2)}
+                    Rs {plData.totalRevenue.toFixed(2)}
                   </Typography>
                 </div>
 
@@ -423,7 +423,7 @@ export default function ProfitLoss() {
                   <>
                     <div className="flex justify-between text-red-600">
                       <Typography variant="body2">Returns</Typography>
-                      <Typography variant="body2">-${plData.returnAmount.toFixed(2)}</Typography>
+                      <Typography variant="body2">-Rs {plData.returnAmount.toFixed(2)}</Typography>
                     </div>
                     <Divider />
                     <div className="flex justify-between">
@@ -431,7 +431,7 @@ export default function ProfitLoss() {
                         Net Revenue
                       </Typography>
                       <Typography variant="body2" className="font-bold">
-                        ${plData.netRevenue.toFixed(2)}
+                        Rs {plData.netRevenue.toFixed(2)}
                       </Typography>
                     </div>
                   </>
@@ -471,7 +471,7 @@ export default function ProfitLoss() {
                 <TableRow>
                   <TableCell className="font-semibold">Revenue</TableCell>
                   <TableCell align="right" className="font-semibold">
-                    ${plData.totalRevenue.toFixed(2)}
+                    Rs {plData.totalRevenue.toFixed(2)}
                   </TableCell>
                   <TableCell align="right">100.0%</TableCell>
                 </TableRow>
@@ -480,7 +480,7 @@ export default function ProfitLoss() {
                   <TableRow>
                     <TableCell className="pl-8">Less: Returns & Refunds</TableCell>
                     <TableCell align="right" className="text-red-600">
-                      -${plData.returnAmount.toFixed(2)}
+                      -Rs {plData.returnAmount.toFixed(2)}
                     </TableCell>
                     <TableCell align="right">
                       {((plData.returnAmount / plData.totalRevenue) * 100).toFixed(1)}%
@@ -491,7 +491,7 @@ export default function ProfitLoss() {
                 <TableRow className="bg-gray-50">
                   <TableCell className="font-semibold">Net Revenue</TableCell>
                   <TableCell align="right" className="font-semibold">
-                    ${plData.netRevenue.toFixed(2)}
+                    Rs {plData.netRevenue.toFixed(2)}
                   </TableCell>
                   <TableCell align="right">
                     {plData.totalRevenue > 0 ? ((plData.netRevenue / plData.totalRevenue) * 100).toFixed(1) : 0}%
@@ -501,7 +501,7 @@ export default function ProfitLoss() {
                 <TableRow>
                   <TableCell className="pl-8">Cost of Goods Sold</TableCell>
                   <TableCell align="right" className="text-red-600">
-                    -${plData.totalCOGS.toFixed(2)}
+                    -Rs {plData.totalCOGS.toFixed(2)}
                   </TableCell>
                   <TableCell align="right">
                     {plData.netRevenue > 0 ? ((plData.totalCOGS / plData.netRevenue) * 100).toFixed(1) : 0}%
@@ -511,7 +511,7 @@ export default function ProfitLoss() {
                 <TableRow className="bg-green-50">
                   <TableCell className="font-semibold">Gross Profit</TableCell>
                   <TableCell align="right" className="font-semibold text-green-600">
-                    ${plData.grossProfit.toFixed(2)}
+                    Rs {plData.grossProfit.toFixed(2)}
                   </TableCell>
                   <TableCell align="right" className="font-semibold">
                     {plData.grossMargin.toFixed(1)}%
@@ -528,7 +528,7 @@ export default function ProfitLoss() {
                   <TableRow key={category}>
                     <TableCell className="pl-8">{category}</TableCell>
                     <TableCell align="right" className="text-red-600">
-                      -${amount.toFixed(2)}
+                      -Rs {amount.toFixed(2)}
                     </TableCell>
                     <TableCell align="right">
                       {plData.netRevenue > 0 ? ((amount / plData.netRevenue) * 100).toFixed(1) : 0}%
@@ -542,7 +542,7 @@ export default function ProfitLoss() {
                     align="right"
                     className={`font-bold text-lg ${plData.netProfit >= 0 ? "text-green-600" : "text-red-600"}`}
                   >
-                    ${plData.netProfit.toFixed(2)}
+                    Rs {plData.netProfit.toFixed(2)}
                   </TableCell>
                   <TableCell align="right" className="font-bold">
                     {plData.netMargin.toFixed(1)}%
@@ -585,10 +585,10 @@ export default function ProfitLoss() {
                         </div>
                       </TableCell>
                       <TableCell align="right">{product.quantitySold}</TableCell>
-                      <TableCell align="right">${product.revenue.toFixed(2)}</TableCell>
-                      <TableCell align="right">${product.cost.toFixed(2)}</TableCell>
+                      <TableCell align="right">Rs {product.revenue.toFixed(2)}</TableCell>
+                      <TableCell align="right">Rs {product.cost.toFixed(2)}</TableCell>
                       <TableCell align="right" className={product.profit >= 0 ? "text-green-600" : "text-red-600"}>
-                        ${product.profit.toFixed(2)}
+                        Rs {product.profit.toFixed(2)}
                       </TableCell>
                       <TableCell align="right">
                         <Chip

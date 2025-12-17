@@ -1,13 +1,21 @@
-import { getPurchaseOrders, addPurchaseOrder, updatePurchaseOrder } from "../utils/db"
+import api from "../utils/api"
 
-export function fetchPurchaseOrders() {
-  return getPurchaseOrders()
+export async function fetchPurchaseOrders(params = {}) {
+  const res = await api.get("/purchase-orders", { params })
+  return res.data.data // array of purchase orders
 }
 
-export function createPurchaseOrder(data) {
-  return addPurchaseOrder(data)
+export async function createPurchaseOrder(payload) {
+  const res = await api.post("/purchase-orders", payload)
+  return res.data.data // created purchase order
 }
 
-export function editPurchaseOrder(id, data) {
-  return updatePurchaseOrder(id, data)
+export async function editPurchaseOrder(id, payload) {
+  const res = await api.put(`/purchase-orders/${id}`, payload)
+  return res.data.data // updated purchase order
+}
+
+export async function receivePurchaseOrder(id, payload) {
+  const res = await api.post(`/purchase-orders/${id}/receive`, payload)
+  return res.data.data // received purchase order
 }

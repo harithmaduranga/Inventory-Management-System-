@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Section } from "../components/common"
 import {
+  Paper,
   Grid,
   Card,
   CardContent,
@@ -27,8 +28,9 @@ import {
   Box,
   LinearProgress,
   Alert,
+  Tooltip,
 } from "@mui/material"
-import { PersonAdd, Edit, Delete, Visibility, Close, TrendingUp, AccountBalance, History } from "@mui/icons-material"
+import { PersonAdd, Edit, Delete, Visibility, Close, TrendingUp, AccountBalance, History, Add } from "@mui/icons-material"
 import { fetchCustomers, createCustomer, updateCustomer, deleteCustomer } from "../services/customersApi"
 
 export default function Customers() {
@@ -116,126 +118,130 @@ export default function Customers() {
 
   return (
     <Section title="Customer Management" breadcrumbs={["Home", "Customers"]}>
-      <Grid container spacing={3}>
-        <Grid item xs={12}>
-          <Card className="rounded-2xl shadow-sm">
-            <CardContent>
-              <div className="flex items-center justify-between mb-4">
-                <Typography variant="h6" className="font-semibold">
-                  All Customers
-                </Typography>
-                <Button variant="contained" startIcon={<PersonAdd />} onClick={handleOpenAdd} disabled={isFetching}>
-                  Add Customer
-                </Button>
-              </div>
+      <div className="mb-4 flex justify-between items-center">
+        <Typography variant="h6" className="font-semibold">
+          All Customers
+        </Typography>
+        <Button variant="contained" startIcon={<Add />} onClick={handleOpenAdd} disabled={isFetching}>
+          Add Customer
+        </Button>
+      </div>
 
-              {isFetching && <LinearProgress className="mb-3" />}
-              {errorMsg && (
-                <Alert severity="error" className="mb-3">
-                  {errorMsg}
-                </Alert>
-              )}
+      {isFetching && <LinearProgress className="mb-3" />}
+      {errorMsg && (
+        <Alert severity="error" className="mb-3" onClose={() => setErrorMsg("")}>
+          {errorMsg}
+        </Alert>
+      )}
 
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableCell>Name</TableCell>
-                    <TableCell>Email</TableCell>
-                    <TableCell>Current Balance</TableCell>
-                    <TableCell>Credit Limit</TableCell>
-                    <TableCell>Status</TableCell>
-                    <TableCell>Actions</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {customerList.map((customer) => {
-                    const limit = Number(customer.credit_limit || 0)
-                    const balance = Number(customer.current_balance || 0)
-                    const debtPercentage = percentUsed(customer)
+      <Paper className="rounded-2xl overflow-hidden">
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableCell>Name</TableCell>
+              <TableCell>Email</TableCell>
+              <TableCell>Current Balance</TableCell>
+              <TableCell>Credit Limit</TableCell>
+              <TableCell>Credit Usage</TableCell>
+              <TableCell>Status</TableCell>
+              <TableCell align="center">Actions</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {customerList.map((customer) => {
+              const limit = Number(customer.credit_limit || 0)
+              const balance = Number(customer.current_balance || 0)
+              const debtPercentage = percentUsed(customer)
 
-                    return (
-                      <TableRow key={customer._id}>
-                        <TableCell>
-                          <div>
-                            <div className="font-medium">{customer.name}</div>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <div className="text-sm">{customer.email}</div>
-                        </TableCell>
-                        <TableCell>
-                          <span
-                            className={`font-semibold ${balance > 0 ? "text-orange-600" : "text-green-600"}`}
-                          >
-                            ${balance.toFixed(2)}
-                          </span>
-                        </TableCell>
-                        <TableCell>
-                          <div className="space-y-1">
-                            <div className="text-sm">${limit.toFixed(2)}</div>
-                            <LinearProgress
-                              variant="determinate"
-                              value={Math.min(debtPercentage, 100)}
-                              color={debtPercentage >= 100 ? "error" : debtPercentage > 80 ? "warning" : "success"}
-                              className="h-1 rounded"
-                            />
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <Chip
-                            label={
-                              balance === 0
-                                ? "Good"
-                                : debtPercentage >= 100
-                                  ? "Overlimit"
-                                  : debtPercentage > 80
-                                    ? "Warning"
-                                    : "Active"
-                            }
-                            size="small"
-                            color={
-                              balance === 0
-                                ? "success"
-                                : debtPercentage >= 100
-                                  ? "error"
-                                  : debtPercentage > 80
-                                    ? "warning"
-                                    : "default"
-                            }
-                          />
-                        </TableCell>
-                        <TableCell>
-                          <IconButton size="small" onClick={() => setViewCustomer(customer)}>
-                            <Visibility fontSize="small" />
-                          </IconButton>
-                          <IconButton size="small" onClick={() => handleOpenEdit(customer)}>
-                            <Edit fontSize="small" />
-                          </IconButton>
-                          <IconButton
-                            size="small"
-                            color="error"
-                            onClick={() => handleDeleteCustomer(customer._id)}
-                            disabled={deleting}
-                          >
-                            <Delete fontSize="small" />
-                          </IconButton>
-                        </TableCell>
-                      </TableRow>
-                    )
-                  })}
-                  {customerList.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={6} className="text-center text-slate-500">
-                        No customers yet
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+              return (
+                <TableRow key={customer._id} hover>
+                  <TableCell>
+                    <div className="font-medium">{customer.name}</div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="text-sm">{customer.email}</div>
+                  </TableCell>
+                  <TableCell>
+                    <span
+                      className={`font-semibold ${balance > 0 ? "text-orange-600" : "text-green-600"}`}
+                    >
+                      Rs {balance.toFixed(2)}
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    <div className="text-sm">Rs {limit.toFixed(2)}</div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="space-y-1" style={{ minWidth: '120px' }}>
+                      <LinearProgress
+                        variant="determinate"
+                        value={Math.min(debtPercentage, 100)}
+                        color={debtPercentage >= 100 ? "error" : debtPercentage > 80 ? "warning" : "success"}
+                        className="h-1.5 rounded"
+                      />
+                      <div className="text-xs text-slate-500">{debtPercentage.toFixed(1)}% used</div>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <Chip
+                      label={
+                        balance === 0
+                          ? "Good"
+                          : debtPercentage >= 100
+                            ? "Overlimit"
+                            : debtPercentage > 80
+                              ? "Warning"
+                              : "Active"
+                      }
+                      size="small"
+                      color={
+                        balance === 0
+                          ? "success"
+                          : debtPercentage >= 100
+                            ? "error"
+                            : debtPercentage > 80
+                              ? "warning"
+                              : "default"
+                      }
+                    />
+                  </TableCell>
+                  <TableCell align="center">
+                    <div className="flex justify-center gap-2">
+                      <Tooltip title="View Details">
+                        <IconButton size="small" onClick={() => setViewCustomer(customer)}>
+                          <Visibility fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                      <Tooltip title="Edit">
+                        <IconButton size="small" onClick={() => handleOpenEdit(customer)}>
+                          <Edit fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                      <Tooltip title="Delete">
+                        <IconButton
+                          size="small"
+                          color="error"
+                          onClick={() => handleDeleteCustomer(customer._id)}
+                          disabled={deleting}
+                        >
+                          <Delete fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+            {customerList.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={7} align="center" className="py-8 text-slate-500">
+                  No customers yet. Click "Add Customer" to get started.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </Paper>
 
       {/* Add/Edit Dialog */}
       <Dialog open={showAddEdit} onClose={() => setShowAddEdit(false)} maxWidth="md" fullWidth>
@@ -307,6 +313,12 @@ export default function Customers() {
                 </Grid>
                 <Grid item xs={12} md={6}>
                   <Typography variant="caption" color="text.secondary">
+                    Email
+                  </Typography>
+                  <Typography variant="body1">{viewCustomer.email}</Typography>
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <Typography variant="caption" color="text.secondary">
                     Status
                   </Typography>
                   <div className="mt-1">
@@ -328,13 +340,6 @@ export default function Customers() {
                     />
                   </div>
                 </Grid>
-                <Grid item xs={12} md={6}>
-                  <Typography variant="caption" color="text.secondary">
-                    Email
-                  </Typography>
-                  <Typography variant="body1">{viewCustomer.email}</Typography>
-                </Grid>
-                {/* Address display removed as per requirements */}
               </Grid>
 
               <Divider />
@@ -356,21 +361,21 @@ export default function Customers() {
                         Current Balance
                       </Typography>
                       <Typography variant="h6" className="text-orange-600">
-                        ${Number(viewCustomer.current_balance || 0).toFixed(2)}
+                        Rs {Number(viewCustomer.current_balance || 0).toFixed(2)}
                       </Typography>
                     </Grid>
                     <Grid item xs={6}>
                       <Typography variant="caption" color="text.secondary">
                         Credit Limit
                       </Typography>
-                      <Typography variant="h6">${Number(viewCustomer.credit_limit || 0).toFixed(2)}</Typography>
+                      <Typography variant="h6">Rs {Number(viewCustomer.credit_limit || 0).toFixed(2)}</Typography>
                     </Grid>
                     <Grid item xs={6}>
                       <Typography variant="caption" color="text.secondary">
                         Available Credit
                       </Typography>
                       <Typography variant="h6" className="text-green-600">
-                        ${Math.max(0, Number(viewCustomer.credit_limit || 0) - Number(viewCustomer.current_balance || 0)).toFixed(2)}
+                        Rs {Math.max(0, Number(viewCustomer.credit_limit || 0) - Number(viewCustomer.current_balance || 0)).toFixed(2)}
                       </Typography>
                     </Grid>
                   </Grid>

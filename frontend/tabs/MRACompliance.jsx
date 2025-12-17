@@ -231,7 +231,7 @@ export default function MRACompliance() {
                         </TableCell>
                         <TableCell className="text-sm text-slate-600">{log.timestamp}</TableCell>
                         <TableCell align="right" className="font-semibold">
-                          ${log.amount.toFixed(2)}
+                          Rs {log.amount.toFixed(2)}
                         </TableCell>
                         <TableCell align="center">
                           <Chip
@@ -350,7 +350,7 @@ export default function MRACompliance() {
                     Amount
                   </Typography>
                   <Typography variant="body2" className="font-semibold">
-                    ${selectedLog.amount.toFixed(2)}
+                    Rs {selectedLog.amount.toFixed(2)}
                   </Typography>
                 </div>
               </div>

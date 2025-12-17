@@ -189,7 +189,7 @@ export default function PaymentMethods() {
                 Total Revenue
               </Typography>
               <Typography variant="h5" className="font-bold mt-1">
-                ${paymentStats.totalAmount.toFixed(2)}
+                Rs {paymentStats.totalAmount.toFixed(2)}
               </Typography>
               <Typography variant="caption" color="text.secondary">
                 {paymentStats.totalTransactions} transactions
@@ -211,7 +211,7 @@ export default function PaymentMethods() {
                         {PAYMENT_METHOD_LABELS[method]}
                       </Typography>
                       <Typography variant="h5" className="font-bold mt-1">
-                        ${data.amount.toFixed(2)}
+                        Rs {data.amount.toFixed(2)}
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
                         {data.count} transactions
@@ -320,9 +320,9 @@ export default function PaymentMethods() {
                       </TableCell>
                       <TableCell align="right">{data.count}</TableCell>
                       <TableCell align="right" className="font-semibold">
-                        ${data.amount.toFixed(2)}
+                        Rs {data.amount.toFixed(2)}
                       </TableCell>
-                      <TableCell align="right">${data.avgTransaction.toFixed(2)}</TableCell>
+                      <TableCell align="right">Rs {data.avgTransaction.toFixed(2)}</TableCell>
                       <TableCell align="right">
                         <Chip label={`${data.percentage.toFixed(1)}%`} size="small" color="primary" />
                       </TableCell>
@@ -364,7 +364,7 @@ export default function PaymentMethods() {
                       </TableCell>
                       <TableCell className="font-mono text-xs">{sale.paymentReference || "-"}</TableCell>
                       <TableCell align="right" className="font-semibold">
-                        ${(sale.total || 0).toFixed(2)}
+                        Rs {(sale.total || 0).toFixed(2)}
                       </TableCell>
                     </TableRow>
                   ))}

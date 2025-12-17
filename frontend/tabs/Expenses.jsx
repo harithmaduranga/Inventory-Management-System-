@@ -177,7 +177,7 @@ export default function Expenses() {
                     This Month
                   </Typography>
                   <Typography variant="h5" className="font-bold mt-1">
-                    ${stats.thisMonthTotal.toFixed(2)}
+                    Rs {stats.thisMonthTotal.toFixed(2)}
                   </Typography>
                 </div>
                 <Receipt className="text-green-500" fontSize="large" />
@@ -203,7 +203,7 @@ export default function Expenses() {
                 Last Month
               </Typography>
               <Typography variant="h5" className="font-bold mt-1">
-                ${stats.lastMonthTotal.toFixed(2)}
+                Rs {stats.lastMonthTotal.toFixed(2)}
               </Typography>
             </CardContent>
           </Card>
@@ -216,7 +216,7 @@ export default function Expenses() {
                 Total Expenses
               </Typography>
               <Typography variant="h5" className="font-bold mt-1">
-                ${stats.totalExpenses.toFixed(2)}
+                Rs {stats.totalExpenses.toFixed(2)}
               </Typography>
             </CardContent>
           </Card>
@@ -280,7 +280,7 @@ export default function Expenses() {
                       </TableCell>
                       <TableCell>{expense.description}</TableCell>
                       <TableCell>{expense.vendor || "-"}</TableCell>
-                      <TableCell className="font-semibold">${expense.amount.toFixed(2)}</TableCell>
+                      <TableCell className="font-semibold">Rs {expense.amount.toFixed(2)}</TableCell>
                       <TableCell>{expense.paymentMethod}</TableCell>
                       <TableCell>{expense.reference || "-"}</TableCell>
                       <TableCell align="right">
@@ -349,7 +349,7 @@ export default function Expenses() {
               type="number"
               value={formData.amount}
               onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-              InputProps={{ startAdornment: "$" }}
+              InputProps={{ startAdornment: "Rs" }}
             />
 
             <FormControl fullWidth>

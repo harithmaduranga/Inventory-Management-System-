@@ -159,7 +159,7 @@ export default function StockReports() {
       ["Category Filter", categoryFilter],
       [],
       ["Summary"],
-      ["Total Value", `$${stockValuation.totalValue.toFixed(2)}`],
+      ["Total Value", `Rs ${stockValuation.totalValue.toFixed(2)}`],
       ["Total Items", stockValuation.totalItems],
       ["Total Products", stockValuation.totalProducts],
       [],
@@ -218,7 +218,7 @@ export default function StockReports() {
                     Stock Value
                   </Typography>
                   <Typography variant="h5" className="font-bold mt-1">
-                    ${stockValuation.totalValue.toFixed(2)}
+                    Rs {stockValuation.totalValue.toFixed(2)}
                   </Typography>
                 </div>
                 <AttachMoney className="text-green-500" fontSize="large" />
@@ -310,7 +310,7 @@ export default function StockReports() {
                     <YAxis />
                     <RTooltip />
                     <Legend />
-                    <Bar dataKey="value" name="Value ($)" fill="#10b981" radius={[8, 8, 0, 0]} />
+                    <Bar dataKey="value" name="Value (Rs)" fill="#10b981" radius={[8, 8, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -385,9 +385,9 @@ export default function StockReports() {
                         <Chip label={item.category} size="small" />
                       </TableCell>
                       <TableCell align="right">{item.stock}</TableCell>
-                      <TableCell align="right">${item.cost.toFixed(2)}</TableCell>
+                      <TableCell align="right">Rs {item.cost.toFixed(2)}</TableCell>
                       <TableCell align="right" className="font-semibold">
-                        ${item.value.toFixed(2)}
+                        Rs {item.value.toFixed(2)}
                       </TableCell>
                       <TableCell align="right">
                         <Chip
@@ -527,7 +527,7 @@ export default function StockReports() {
                             />
                           </TableCell>
                           <TableCell align="right" className="font-semibold">
-                            ${item.value.toFixed(2)}
+                            Rs {item.value.toFixed(2)}
                           </TableCell>
                           <TableCell>
                             <Chip
@@ -580,7 +580,7 @@ export default function StockReports() {
                       <TableCell align="right">{item.stock}</TableCell>
                       <TableCell align="right">{item.daysOfStock}</TableCell>
                       <TableCell align="right" className="font-semibold">
-                        ${item.value.toFixed(2)}
+                        Rs {item.value.toFixed(2)}
                       </TableCell>
                       <TableCell>
                         <Chip
